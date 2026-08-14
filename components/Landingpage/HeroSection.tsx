@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useTheme } from 'next-themes';
+import Link from 'next/link';
 
 export default function HeroSection() {
   const { theme, resolvedTheme } = useTheme();
@@ -63,22 +64,28 @@ export default function HeroSection() {
 
         
         <div className="flex gap-3 mt-10">
-          <button className={`text-xs md:text-sm px-6 py-3 rounded-xl transition cursor-pointer font-medium shadow-md hover:scale-[1.02] active:scale-95 duration-200
+          <Link
+            href="/signup"
+            className={`text-xs md:text-sm px-6 py-3 rounded-xl transition cursor-pointer font-medium shadow-md hover:scale-[1.02] active:scale-95 duration-200
             ${isDark
               ? 'bg-[#A6FF5D] hover:bg-[#A6FF5D]/90 text-gray-900'
               : 'bg-violet-600 hover:bg-violet-700 text-white'
             }`}
           >
             Get Started
-          </button>
-          <button className={`text-xs md:text-sm px-5 py-3 rounded-xl transition cursor-pointer font-medium shadow-sm border hover:scale-[1.02] active:scale-95 duration-200
+          </Link>
+
+          <Link 
+            href="/tools"
+            className={`text-xs md:text-sm px-5 py-3 rounded-xl transition cursor-pointer font-medium shadow-sm border hover:scale-[1.02] active:scale-95 duration-200
             ${isDark
               ? 'bg-zinc-900/40 hover:bg-zinc-900 border-zinc-800 text-zinc-300'
               : 'bg-white hover:bg-gray-50 border-slate-200 text-slate-700'
-            }`}
-          >
+            }`}>
             Explore Tools
-          </button>
+          </Link>
+          
+          
         </div>
 
         {/* Preview / Illustration Card */}
